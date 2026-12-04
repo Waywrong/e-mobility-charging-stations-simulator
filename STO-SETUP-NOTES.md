@@ -59,12 +59,24 @@ cp src/assets/idtags-template.json src/assets/idtags.json
 - `uiServer.enabled`：要用瀏覽器 Web UI 監控/操作才需要開（見下面「Web UI」章節）；
   只是單純連 STO 測試連線/ATG 的話，維持 template 預設的 `false` 也完全沒問題。
 - `log.console: true`：方便直接看 log（預設只寫檔案）。
-- `stationTemplateUrls`：只留一個 template，測試用：
+- `stationTemplateUrls`：10601 目前跑三支（2026-12-04 起；`config.json` 不進版控，改這裡要自己同步）：
   ```json
   "stationTemplateUrls": [
-    { "file": "siemens.station-template.json", "numberOfStations": 1 }
+    { "file": "siemens.station-template.json", "numberOfStations": 1 },
+    { "file": "sto-1060102-dover.station-template.json", "numberOfStations": 1 },
+    { "file": "sto-1060103-tongya.station-template.json", "numberOfStations": 1 }
   ]
   ```
+
+  | 模擬樁 | template | 廠牌／型號 | 槍 | 卡號 |
+  | --- | --- | --- | --- | --- |
+  | 1060101 | `siemens` | Phihong `DSYA182U0ED3PH`，DC 400 V | 兩槍，各 180 kW，照 EV 曲線爬到 112 kW，每 15 s 一筆 | 原樣 |
+  | 1060102 | `sto-1060102-dover` | Winline `YLUXD160KE`，DC 400 V | 一槍 160 kW，同一條 EV 曲線 | 地端會反轉 |
+  | 1060103 | `sto-1060103-tongya` | Tongya `CA32-U2`，AC 220 V | 一槍 7 kW | 地端會反轉 |
+
+  ⚠️ 1060101 在 12-04 之前是 Phihong AC（`AXSC111003W2P1`，7.0＋7.5 kW）。改成 DC 的原因是 AC 電表跳太慢、不好觀察；
+  型號一換，地端改用種子表 `DSYA182U0ED3PH`＝179000 W 當上限，不再被舊型號學到的 14500 W 夾住。
+  AC 的測試改用 1060103（地端的 AC 專屬邏輯：不扣安全值、單相 `numberPhases`）。
 
 ### `src/assets/idtags.json`
 
@@ -483,7 +495,8 @@ template 加上額定值即可還原：
 
 | template | `ratedPowerW` | 依據 |
 | --- | --- | --- |
-| `siemens`（1060101，Phihong AC 兩槍 7.0+7.5） | 15000 | 30001 的 `AXSC*` 樁實測 20000 被拒 ⇒ 額定 < 20 kW |
+| `siemens`（1060101，Phihong DC 兩槍，12-04 起） | 180000 | 地端種子表 `DSYA182U0ED3PH`＝179000，取一個不會拒絕它的值；⚠️ 未經實測（12-04 前是 AC 15000，依據 30001 `AXSC*` 實測 20000 被拒） |
+| `sto-1060103-tongya`（Tongya AC 一槍 7） | 7000 | 沿用 `sto-1060101-tongya`；地端種子 `CA32-U2`＝7000 |
 | `sto-1060102-dover`（Dover DC 一槍 160） | 160000 | 型號字串 `YLUXD160KE`；⚠️ **未經實測**，艦隊只送過 ≤99000 且全部 Accepted |
 
 ⚠️ **這兩個值本身是推測，不要拿它們回頭當真機額定的證據。** 它們的用途是讓
