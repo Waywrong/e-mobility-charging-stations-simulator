@@ -1,0 +1,138 @@
+{
+  "$schemaVersion": 1,
+  "idTagsFile": "idtags.json",
+  "baseName": "1060104",
+  "fixedName": true,
+  "chargePointModel": "EVDS-xxx",
+  "chargePointVendor": "sicon.china",
+  "firmwareVersion": "126107-102104159149116113-0211-",
+  "firmwareVersionPattern": ".*",
+  "meterType": "DC",
+  "statusNotificationVendorFields": true,
+  "statusNotificationInfo": "",
+  "power": 180000,
+  "powerUnit": "W",
+  "powerSharedByConnectors": true,
+  "numberOfConnectors": 2,
+  "randomConnectors": false,
+  "manualPostTransactionStatus": true,
+  "currentOutType": "DC",
+  "voltageOut": 400,
+  "coherentMeterValues": true,
+  "evProfilesFile": "ev-profiles-sto-dc.json",
+  "coherentRampUpDurationMs": 240000,
+  "meteringPerTransaction": false,
+  "Configuration": {
+    "configurationKey": [
+      {
+        "key": "MeterValuesSampledData",
+        "readonly": false,
+        "value": "Energy.Active.Import.Register,Power.Active.Import,SoC,Voltage,Current.Import"
+      },
+      {
+        "key": "MeterValueSampleInterval",
+        "readonly": false,
+        "value": "15"
+      },
+      {
+        "key": "SupportedFeatureProfiles",
+        "readonly": true,
+        "value": "Core,LocalAuthListManagement,Reservation,SmartCharging,RemoteTrigger"
+      },
+      {
+        "key": "LocalAuthListEnabled",
+        "readonly": false,
+        "value": "false"
+      },
+      {
+        "key": "AuthorizeRemoteTxRequests",
+        "readonly": false,
+        "value": "false"
+      },
+      {
+        "key": "WebSocketPingInterval",
+        "readonly": false,
+        "value": "60"
+      },
+      {
+        "key": "ReserveConnectorZeroSupported",
+        "readonly": false,
+        "value": "false"
+      }
+    ]
+  },
+  "AutomaticTransactionGenerator": {
+    "enable": false,
+    "minDuration": 60,
+    "maxDuration": 80,
+    "minDelayBetweenTwoTransactions": 15,
+    "maxDelayBetweenTwoTransactions": 30,
+    "probabilityOfStart": 1,
+    "stopAfterHours": 0.3,
+    "requireAuthorize": true
+  },
+  "Connectors": {
+    "0": {},
+    "1": {
+      "MeterValues": [
+        {
+          "measurand": "Energy.Active.Import.Register",
+          "context": "Sample.Periodic",
+          "unit": "Wh"
+        },
+        {
+          "measurand": "Power.Active.Import",
+          "context": "Sample.Periodic",
+          "unit": "kW"
+        },
+        {
+          "measurand": "SoC",
+          "context": "Sample.Periodic",
+          "unit": "Percent",
+          "location": "EV"
+        },
+        {
+          "measurand": "Voltage",
+          "context": "Sample.Periodic",
+          "unit": "V"
+        },
+        {
+          "measurand": "Current.Import",
+          "context": "Sample.Periodic",
+          "unit": "A"
+        }
+      ]
+    },
+    "2": {
+      "MeterValues": [
+        {
+          "measurand": "Energy.Active.Import.Register",
+          "context": "Sample.Periodic",
+          "unit": "Wh"
+        },
+        {
+          "measurand": "Power.Active.Import",
+          "context": "Sample.Periodic",
+          "unit": "kW"
+        },
+        {
+          "measurand": "SoC",
+          "context": "Sample.Periodic",
+          "unit": "Percent",
+          "location": "EV"
+        },
+        {
+          "measurand": "Voltage",
+          "context": "Sample.Periodic",
+          "unit": "V"
+        },
+        {
+          "measurand": "Current.Import",
+          "context": "Sample.Periodic",
+          "unit": "A"
+        }
+      ]
+    }
+  },
+  "ratedPowerW": 180000
+}

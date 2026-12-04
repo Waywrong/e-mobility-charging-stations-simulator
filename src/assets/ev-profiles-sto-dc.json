@@ -9,13 +9,42 @@
       "initialSocPercentMax": 50,
       "rampShape": "linear",
       "chargingCurve": [
-        { "socPercent": 0, "powerFraction": 1.0 },
-        { "socPercent": 55, "powerFraction": 1.0 },
-        { "socPercent": 65, "powerFraction": 0.87 },
-        { "socPercent": 75, "powerFraction": 0.69 },
-        { "socPercent": 85, "powerFraction": 0.48 },
-        { "socPercent": 95, "powerFraction": 0.18 },
-        { "socPercent": 100, "powerFraction": 0.02 }
+        {
+          "socPercent": 0,
+          "powerFraction": 1.0
+        },
+        {
+          "socPercent": 55,
+          "powerFraction": 1.0
+        },
+        {
+          "socPercent": 65,
+          "powerFraction": 0.87
+        },
+        {
+          "socPercent": 75,
+          "powerFraction": 0.69
+        },
+        {
+          "socPercent": 85,
+          "powerFraction": 0.48
+        },
+        {
+          "socPercent": 95,
+          "powerFraction": 0.3
+        },
+        {
+          "socPercent": 98,
+          "powerFraction": 0.17
+        },
+        {
+          "socPercent": 99,
+          "powerFraction": 0.1
+        },
+        {
+          "socPercent": 100,
+          "powerFraction": 0.03
+        }
       ]
     }
   ]
