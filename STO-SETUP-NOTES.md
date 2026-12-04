@@ -81,6 +81,12 @@ cp src/assets/idtags-template.json src/assets/idtags.json
   RemoteStart 不帶 connectorId 就拒絕、vendorErrorCode 送 16 位 hex）**刻意不模擬**，使用者 12-04 決定等 SCU 實機接上後依實際反應再補。
   用途只是讓地端「認不得的廠牌」這條退回路徑有測試台。
 
+  🔑 **車在 99% 自己結束（12-04）**：DC 模板設 `coherentSocInteger: true`（SoC 送整數，實機一律整數）、
+  `coherentEvStopAtSocPercent: 99`、`coherentEvStopReason`（Phihong／SCU 佔位 `EVDisconnected`、Winline `Local`，照實機回的字串）、
+  `coherentEvStopDwellMs`（Winline 300000、Phihong 330000）。正式區 99% 到車結束的中位數是 Winline 5.0、Phihong 7.2 分鐘，
+  但模擬器照新曲線 99%→100% 只要約 6 分鐘，停留超過 6 分鐘就會先到 100%、被地端 `condi_stop_up_to_Percent` 停掉，
+  所以 Phihong 取 5.5 分鐘。實機到 100% 的少數場次（30／150）由地端停，模擬器在停留結束前就到 100% 時也是這個行為。
+
   🔴 **兩槍樁一定要 `powerSharedByConnectors: true`**（12-04 實測）：不設的話，地端下發的整樁上限（`ChargePointMaxProfile`，connectorId 0）
   會被模擬器除以「槍數」，單車只拿到一半——1060101 第一版 179000 W 上限只爬到 89.5 kW 就停住。設了之後除以「進行中的交易數」，
   單車拿全部、兩車各半，跟實機共用電堆的行為一致。`power` 也要改成整樁的值（180000），不是每槍的值。

@@ -21,6 +21,10 @@
   "coherentMeterValues": true,
   "evProfilesFile": "ev-profiles-sto-dc.json",
   "coherentRampUpDurationMs": 240000,
+  "coherentSocInteger": true,
+  "coherentEvStopAtSocPercent": 99,
+  "coherentEvStopDwellMs": 330000,
+  "coherentEvStopReason": "EVDisconnected",
   "meteringPerTransaction": false,
   "Configuration": {
     "configurationKey": [
