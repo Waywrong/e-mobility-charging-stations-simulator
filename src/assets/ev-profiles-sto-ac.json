@@ -1,0 +1,27 @@
+{
+  "profiles": [
+    {
+      "id": "sto-ac-7kw-2026-12-04",
+      "weight": 1,
+      "batteryCapacityWh": 60000,
+      "maxPowerW": 7000,
+      "initialSocPercentMin": 20,
+      "initialSocPercentMax": 60,
+      "rampShape": "linear",
+      "chargingCurve": [
+        {
+          "socPercent": 0,
+          "powerFraction": 1.0
+        },
+        {
+          "socPercent": 95,
+          "powerFraction": 1.0
+        },
+        {
+          "socPercent": 100,
+          "powerFraction": 0.3
+        }
+      ]
+    }
+  ]
+}

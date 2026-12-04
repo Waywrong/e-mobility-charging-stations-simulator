@@ -12,6 +12,10 @@
   "numberOfConnectors": 1,
   "randomConnectors": false,
   "voltageOut": 220,
+  "numberOfPhases": 1,
+  "coherentMeterValues": true,
+  "evProfilesFile": "ev-profiles-sto-ac.json",
+  "coherentRampUpDurationMs": 30000,
   "Configuration": {
     "configurationKey": [
       {

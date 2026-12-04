@@ -73,7 +73,7 @@ cp src/assets/idtags-template.json src/assets/idtags.json
   | --- | --- | --- | --- | --- |
   | 1060101 | `siemens` | Phihong `DSYA182U0ED3PH`，DC 400 V | 兩槍共用 180 kW（`powerSharedByConnectors`），單車照 EV 曲線爬到 112 kW，每 15 s 一筆 | 原樣 |
   | 1060102 | `sto-1060102-dover` | Winline `YLUXD160KE`，DC 400 V | 一槍 160 kW，同一條 EV 曲線 | 地端會反轉 |
-  | 1060103 | `sto-1060103-tongya` | Tongya `CA32-U2`，AC 220 V | 一槍 7 kW | 地端會反轉 |
+  | 1060103 | `sto-1060103-tongya` | Tongya `CA32-U2`，AC 220 V 單相 | 一槍 7 kW，coherent（`ev-profiles-sto-ac.json`，7 kW 車載充電機） | 地端會反轉 |
   | 1060104 | `sto-1060104-scu` | `sicon.china` `EVDS-xxx`（SCU 佔位），DC 400 V | 兩槍共用 180 kW，同 1060101 | 地端認不得這個廠牌，退回 `.env` 的廠牌 |
 
   ⚠️ 1060104 **不是 SCU 規格**：只有廠牌、型號、韌體字串（`126107-102104159149116113-0211-`）取自 2023-05 大陸 EVDS 一體式舊韌體的實機封包，
