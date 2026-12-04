@@ -63,13 +63,6 @@ export interface ChargingStationTemplate {
   chargePointSerialNumberPrefix?: string
   chargePointVendor: string
   /**
-   * Enable physics-based coherent MeterValues generation (opt-in, default `false`).
-   * When `true`, MeterValues are derived from a single physics chain
-   * (V → P → I → ΔE → SoC) using a deterministic seeded PRNG and an
-   * optional {@link evProfilesFile}. When `false` or absent, the random/fixed
-   * per-measurand generation is used and behavior is unchanged.
-   */
-  /**
    * Coherent MeterValues only: the EV ends the session by itself once the
    * reported SoC reaches this percentage and {@link coherentEvStopDwellMs}
    * has elapsed. The station then sends StopTransaction with
@@ -89,6 +82,13 @@ export interface ChargingStationTemplate {
    * Absent ⇒ `EVDisconnected`.
    */
   coherentEvStopReason?: string
+  /**
+   * Enable physics-based coherent MeterValues generation (opt-in, default `false`).
+   * When `true`, MeterValues are derived from a single physics chain
+   * (V → P → I → ΔE → SoC) using a deterministic seeded PRNG and an
+   * optional {@link evProfilesFile}. When `false` or absent, the random/fixed
+   * per-measurand generation is used and behavior is unchanged.
+   */
   coherentMeterValues?: boolean
   /**
    * Ramp-up duration in milliseconds for coherent MeterValues sessions
