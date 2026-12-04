@@ -1872,4 +1872,43 @@ await describe('CoherentMeterValues', async () => {
       )
     })
   })
+
+  await describe('coherentSocInteger', async () => {
+    const emitSoc = (socInteger: boolean | undefined): { emitted: string; internal: number } => {
+      const { connectorStatus, context, sessions, stationInfo } = buildContext()
+      if (socInteger != null) {
+        stationInfo.coherentSocInteger = socInteger
+      }
+      const session = createSessionOrFail(context, {
+        connectorId: 1,
+        now: 0,
+        profiles: [baseProfile],
+        rampUpDurationMs: 0,
+        rootSeed: 42,
+        transactionId: 1,
+      })
+      session.socPercent = 47.6
+      sessions.set(1, session)
+      connectorStatus.MeterValues = templatesFor([MeterValueMeasurand.STATE_OF_CHARGE])
+      const meterValue = buildCoherentMeterValue(context, session, passThroughBuilder, {
+        intervalMs: 1000,
+        nowMs: 1000,
+        rootSeed: 42,
+        voltageNoise: false,
+      })
+      return { emitted: String(meterValue.sampledValue[0].value), internal: session.socPercent }
+    }
+
+    await it('should floor the emitted SoC and keep the fractional SoC in the session', () => {
+      const { emitted, internal } = emitSoc(true)
+      assert.strictEqual(emitted, '47')
+      assert.ok(internal > 47.6 && internal < 48, `internal SoC ${internal.toString()}`)
+    })
+
+    await it('should emit the fractional SoC when the option is absent', () => {
+      const { emitted } = emitSoc(undefined)
+      assert.notStrictEqual(emitted, '47')
+      assert.ok(Number(emitted) > 47.6 && Number(emitted) < 48, `emitted SoC ${emitted}`)
+    })
+  })
 })

@@ -136,6 +136,10 @@ export const EvProfilesFileSchema = z.object({
 export interface CoherentSession {
   readonly connectorId: number
   readonly currentType: CurrentType
+  /** Epoch ms when the reported SoC first reached `coherentEvStopAtSocPercent`. */
+  evStopArmedAtMs?: number
+  /** Set once the EV-initiated StopTransaction has been requested. */
+  evStopRequested?: boolean
   readonly numberOfPhases: number
   readonly profile: EvProfile
   readonly rampUpDurationMs: number

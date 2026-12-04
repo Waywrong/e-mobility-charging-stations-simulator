@@ -794,6 +794,65 @@ export class OCPP16ServiceUtils {
   }
 
   /**
+   * Coherent MeterValues only: lets the simulated EV end the session itself,
+   * the way real cars stop at the top of the charge instead of waiting for
+   * the CSMS. Once the reported SoC reaches `coherentEvStopAtSocPercent` and
+   * `coherentEvStopDwellMs` has elapsed, sends StopTransaction with
+   * `coherentEvStopReason` (default `EVDisconnected`). The connector then
+   * follows the station's usual post-transaction status (Finishing when
+   * `manualPostTransactionStatus` is set). No-op when the option is absent.
+   * @param chargingStation - Target charging station
+   * @param connectorId - Connector identifier with the active transaction
+   * @param transactionId - Active transaction identifier
+   * @param nowMs - Current time in epoch milliseconds (injectable for tests)
+   * @returns `true` when the EV-initiated StopTransaction was requested by this call
+   */
+  public static maybeEndSessionByEv (
+    chargingStation: ChargingStation,
+    connectorId: number,
+    transactionId: number,
+    nowMs: number = Date.now()
+  ): boolean {
+    const stopAtSocPercent = chargingStation.stationInfo?.coherentEvStopAtSocPercent
+    if (stopAtSocPercent == null) {
+      return false
+    }
+    const session = chargingStation.getCoherentSession(transactionId)
+    if (session == null || session.evStopRequested === true) {
+      return false
+    }
+    const reportedSocPercent =
+      chargingStation.stationInfo?.coherentSocInteger === true
+        ? Math.floor(session.socPercent)
+        : session.socPercent
+    if (reportedSocPercent < stopAtSocPercent) {
+      return false
+    }
+    session.evStopArmedAtMs ??= nowMs
+    if (
+      nowMs - session.evStopArmedAtMs <
+      (chargingStation.stationInfo?.coherentEvStopDwellMs ?? 0)
+    ) {
+      return false
+    }
+    session.evStopRequested = true
+    const reason = (chargingStation.stationInfo?.coherentEvStopReason ??
+      OCPP16StopTransactionReason.EV_DISCONNECTED) as OCPP16StopTransactionReason
+    logger.info(
+      `${chargingStation.logPrefix()} ${moduleName}.maybeEndSessionByEv: EV ends transaction ${transactionId.toString()} on connector ${connectorId.toString()} at SoC ${reportedSocPercent.toString()} % (reason ${reason})`
+    )
+    OCPP16ServiceUtils.stopTransactionOnConnector(chargingStation, connectorId, reason).catch(
+      (error: unknown) => {
+        logger.error(
+          `${chargingStation.logPrefix()} ${moduleName}.maybeEndSessionByEv: Error while stopping transaction ${transactionId.toString()}:`,
+          error
+        )
+      }
+    )
+    return true
+  }
+
+  /**
    * Stops a transaction remotely on the given connector.
    * @param chargingStation - Target charging station
    * @param connectorId - Connector identifier with the active transaction
@@ -949,6 +1008,7 @@ export class OCPP16ServiceUtils {
             error
           )
         })
+      OCPP16ServiceUtils.maybeEndSessionByEv(chargingStation, connectorId, transactionId)
     }, clampToSafeTimerValue(interval))
   }
 

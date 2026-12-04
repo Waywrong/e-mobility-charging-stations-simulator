@@ -405,7 +405,13 @@ export const buildCoherentMeterValue = (
     return { sampledValue: [], timestamp: new Date() }
   }
 
-  const sample = computeCoherentSample(context, connectorStatus, session, options)
+  const computed = computeCoherentSample(context, connectorStatus, session, options)
+  // Real chargers report SoC as a whole percentage; keep the fractional SoC
+  // in the session and only floor what is emitted.
+  const sample =
+    context.stationInfo?.coherentSocInteger === true
+      ? { ...computed, socPercent: Math.floor(computed.socPercent) }
+      : computed
   // Own the register update: happens once per sample, unconditionally, so
   // meterStop is correct even when Energy.Active.Import.Register is not in
   // the configured MeterValues.
