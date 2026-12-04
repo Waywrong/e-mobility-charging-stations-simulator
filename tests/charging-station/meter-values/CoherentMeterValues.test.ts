@@ -1896,7 +1896,7 @@ await describe('CoherentMeterValues', async () => {
         rootSeed: 42,
         voltageNoise: false,
       })
-      return { emitted: meterValue.sampledValue[0].value, internal: session.socPercent }
+      return { emitted: String(meterValue.sampledValue[0].value), internal: session.socPercent }
     }
 
     await it('should floor the emitted SoC and keep the fractional SoC in the session', () => {
