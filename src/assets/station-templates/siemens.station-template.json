@@ -3,27 +3,32 @@
   "idTagsFile": "idtags.json",
   "baseName": "1060101",
   "fixedName": true,
-  "chargePointModel": "AXSC111003W2P1",
+  "chargePointModel": "DSYA182U0ED3PH",
   "chargePointVendor": "Phihong Technology",
   "statusNotificationVendorFields": true,
   "statusNotificationInfo": "",
-  "power": 44160,
+  "power": 360000,
   "powerUnit": "W",
   "numberOfConnectors": 2,
   "randomConnectors": false,
   "manualPostTransactionStatus": true,
-  "voltageOut": 240,
+  "currentOutType": "DC",
+  "voltageOut": 400,
+  "coherentMeterValues": true,
+  "evProfilesFile": "ev-profiles-sto-dc.json",
+  "coherentRampUpDurationMs": 240000,
+  "meteringPerTransaction": false,
   "Configuration": {
     "configurationKey": [
       {
         "key": "MeterValuesSampledData",
         "readonly": false,
-        "value": "Energy.Active.Import.Register"
+        "value": "Energy.Active.Import.Register,Power.Active.Import,SoC,Voltage,Current.Import"
       },
       {
         "key": "MeterValueSampleInterval",
         "readonly": false,
-        "value": "30"
+        "value": "15"
       },
       {
         "key": "SupportedFeatureProfiles",
@@ -67,19 +72,63 @@
     "1": {
       "MeterValues": [
         {
-          "unit": "Wh",
-          "context": "Sample.Periodic"
+          "measurand": "Energy.Active.Import.Register",
+          "context": "Sample.Periodic",
+          "unit": "Wh"
+        },
+        {
+          "measurand": "Power.Active.Import",
+          "context": "Sample.Periodic",
+          "unit": "kW"
+        },
+        {
+          "measurand": "SoC",
+          "context": "Sample.Periodic",
+          "unit": "Percent",
+          "location": "EV"
+        },
+        {
+          "measurand": "Voltage",
+          "context": "Sample.Periodic",
+          "unit": "V"
+        },
+        {
+          "measurand": "Current.Import",
+          "context": "Sample.Periodic",
+          "unit": "A"
         }
       ]
     },
     "2": {
       "MeterValues": [
         {
+          "measurand": "Energy.Active.Import.Register",
           "context": "Sample.Periodic",
           "unit": "Wh"
+        },
+        {
+          "measurand": "Power.Active.Import",
+          "context": "Sample.Periodic",
+          "unit": "kW"
+        },
+        {
+          "measurand": "SoC",
+          "context": "Sample.Periodic",
+          "unit": "Percent",
+          "location": "EV"
+        },
+        {
+          "measurand": "Voltage",
+          "context": "Sample.Periodic",
+          "unit": "V"
+        },
+        {
+          "measurand": "Current.Import",
+          "context": "Sample.Periodic",
+          "unit": "A"
         }
       ]
     }
   },
-  "ratedPowerW": 15000
+  "ratedPowerW": 180000
 }
