@@ -71,15 +71,19 @@ cp src/assets/idtags-template.json src/assets/idtags.json
 
   | 模擬樁 | template | 廠牌／型號 | 槍 | 卡號 |
   | --- | --- | --- | --- | --- |
-  | 1060101 | `siemens` | Phihong `DSYA182U0ED3PH`，DC 400 V | 兩槍，各 180 kW，照 EV 曲線爬到 112 kW，每 15 s 一筆 | 原樣 |
+  | 1060101 | `siemens` | Phihong `DSYA182U0ED3PH`，DC 400 V | 兩槍共用 180 kW（`powerSharedByConnectors`），單車照 EV 曲線爬到 112 kW，每 15 s 一筆 | 原樣 |
   | 1060102 | `sto-1060102-dover` | Winline `YLUXD160KE`，DC 400 V | 一槍 160 kW，同一條 EV 曲線 | 地端會反轉 |
   | 1060103 | `sto-1060103-tongya` | Tongya `CA32-U2`，AC 220 V | 一槍 7 kW | 地端會反轉 |
-  | 1060104 | `sto-1060104-scu` | `sicon.china` `EVDS-xxx`（SCU 佔位），DC 400 V | 兩槍，同 1060101 | 地端認不得這個廠牌，退回 `.env` 的廠牌 |
+  | 1060104 | `sto-1060104-scu` | `sicon.china` `EVDS-xxx`（SCU 佔位），DC 400 V | 兩槍共用 180 kW，同 1060101 | 地端認不得這個廠牌，退回 `.env` 的廠牌 |
 
   ⚠️ 1060104 **不是 SCU 規格**：只有廠牌、型號、韌體字串（`126107-102104159149116113-0211-`）取自 2023-05 大陸 EVDS 一體式舊韌體的實機封包，
   其餘全是 1060101 的 DC 預設值。2023 封包裡的特殊行為（電表一年一筆、`AuthorizeRemoteTxRequests=true`、本機授權快取、
   RemoteStart 不帶 connectorId 就拒絕、vendorErrorCode 送 16 位 hex）**刻意不模擬**，使用者 12-04 決定等 SCU 實機接上後依實際反應再補。
   用途只是讓地端「認不得的廠牌」這條退回路徑有測試台。
+
+  🔴 **兩槍樁一定要 `powerSharedByConnectors: true`**（12-04 實測）：不設的話，地端下發的整樁上限（`ChargePointMaxProfile`，connectorId 0）
+  會被模擬器除以「槍數」，單車只拿到一半——1060101 第一版 179000 W 上限只爬到 89.5 kW 就停住。設了之後除以「進行中的交易數」，
+  單車拿全部、兩車各半，跟實機共用電堆的行為一致。`power` 也要改成整樁的值（180000），不是每槍的值。
 
   ⚠️ 1060101 在 12-04 之前是 Phihong AC（`AXSC111003W2P1`，7.0＋7.5 kW）。改成 DC 的原因是 AC 電表跳太慢、不好觀察；
   型號一換，地端改用種子表 `DSYA182U0ED3PH`＝179000 W 當上限，不再被舊型號學到的 14500 W 夾住。
