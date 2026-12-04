@@ -69,6 +69,26 @@ export interface ChargingStationTemplate {
    * optional {@link evProfilesFile}. When `false` or absent, the random/fixed
    * per-measurand generation is used and behavior is unchanged.
    */
+  /**
+   * Coherent MeterValues only: the EV ends the session by itself once the
+   * reported SoC reaches this percentage and {@link coherentEvStopDwellMs}
+   * has elapsed. The station then sends StopTransaction with
+   * {@link coherentEvStopReason}. Absent ⇒ the EV never ends the session
+   * (the CSMS or the user has to stop it). STO fleet 2026-11-24..12-03:
+   * most DC sessions that reach the top are ended by the car at 99 %.
+   */
+  coherentEvStopAtSocPercent?: number
+  /**
+   * Time the EV keeps charging after the reported SoC first reaches
+   * {@link coherentEvStopAtSocPercent}, in milliseconds. Absent ⇒ 0.
+   */
+  coherentEvStopDwellMs?: number
+  /**
+   * StopTransaction reason sent when the EV ends the session
+   * (OCPP 1.6 `Reason`, e.g. `EVDisconnected` (Phihong) or `Local` (Winline)).
+   * Absent ⇒ `EVDisconnected`.
+   */
+  coherentEvStopReason?: string
   coherentMeterValues?: boolean
   /**
    * Ramp-up duration in milliseconds for coherent MeterValues sessions
@@ -78,6 +98,11 @@ export interface ChargingStationTemplate {
    * minutes, not seconds (STO fleet 2026-11-20: 88–305 s to reach 100 kW).
    */
   coherentRampUpDurationMs?: number
+  /**
+   * Coherent MeterValues only: report SoC as a whole percentage (floored),
+   * as real chargers do. The session keeps the fractional SoC internally.
+   */
+  coherentSocInteger?: boolean
   commandsSupport?: CommandsSupport
   Configuration?: ChargingStationOcppConfiguration
   Connectors?: Record<string, ConnectorStatus>
